@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern speed typing game with difficulty levels, scoring, and high scores.">
+    <title>Speed Typing Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-shell">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <main class="app" aria-labelledby="app-title">
+            <header class="hero">
+                <p class="eyebrow">Speed Typing Challenge</p>
+                <h1 id="app-title">Type faster. Stay accurate.</h1>
+                <p class="hero-copy">Race against the clock, track your WPM, and climb the leaderboard.</p>
+            </header>
+
+            <section class="control-panel card" aria-label="Game controls">
+                <div class="control-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" aria-label="Select difficulty level">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="theme">Theme</label>
+                    <select id="theme" aria-label="Select theme">
+                        <option value="aurora">Aurora</option>
+                        <option value="midnight">Midnight</option>
+                        <option value="ember">Ember</option>
+                        <option value="mono">Mono</option>
+                    </select>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" id="startBtn" class="primary-btn">Start Game</button>
+                    <button type="button" id="restartBtn" class="secondary-btn">Restart</button>
+                    <button type="button" id="scoresBtn" class="secondary-btn">View High Scores</button>
+                </div>
+            </section>
+
+            <section class="game-layout">
+                <article class="typing-card card" aria-live="polite">
+                    <div class="sentence-header">
+                        <span class="section-label">Type this sentence</span>
+                        <span id="statusPill" class="status-pill idle">Waiting to start</span>
+                    </div>
+
+                    <div class="typing-stage">
+                        <div id="typingMirror" class="typing-mirror" aria-hidden="true"></div>
+                        <div id="sentenceDisplay" class="sentence-display" aria-label="Target sentence"></div>
+                        <textarea id="typingInput" class="typing-input"
+                            placeholder="Click Start Game, then begin typing here..." rows="4" disabled
+                            spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+                            aria-describedby="inputHelp" aria-label="Typing input"></textarea>
+                    </div>
+
+                    <p id="inputHelp" class="helper-text">Type in the glowing line above. Timer begins on your first
+                        keystroke, and Tab, Enter, and paste stay blocked.
+                    </p>
+                </article>
+
+                <aside class="stats-column">
+                    <section class="stats-card card" aria-label="Live statistics">
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Timer</span>
+                                <strong id="timerValue">00:00.0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">WPM</span>
+                                <strong id="wpmValue">0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Accuracy</span>
+                                <strong id="accuracyValue">100%</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Characters</span>
+                                <strong id="characterCountValue">0 / 0</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="leaderboardPanel" class="leaderboard-card card hidden" aria-label="High scores">
+                        <div class="panel-header">
+                            <h2>High Scores</h2>
+                            <button type="button" id="closeScoresBtn" class="icon-btn"
+                                aria-label="Close high scores">×</button>
+                        </div>
+                        <ol id="leaderboardList" class="leaderboard-list"></ol>
+                    </section>
+                </aside>
+            </section>
+
+            <section id="resultsScreen" class="results-card card hidden" aria-label="Results screen">
+                <div class="panel-header">
+                    <h2>Round Complete</h2>
+                    <span id="resultBadge" class="result-badge">Ready</span>
+                </div>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <span>WPM</span>
+                        <strong id="resultWpm">0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Accuracy</span>
+                        <strong id="resultAccuracy">0%</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Time</span>
+                        <strong id="resultTime">00:00.0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Difficulty</span>
+                        <strong id="resultDifficulty">Medium</strong>
+                    </div>
+                </div>
+                <p id="resultMessage" class="result-message"></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
